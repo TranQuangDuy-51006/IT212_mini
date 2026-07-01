@@ -1,0 +1,24 @@
+﻿1. Prompt 1: Bạn là một IT Consultant và System Analyst. Tôi cần xây dựng Tài liệu Đặc tả Yêu cầu Phần mềm (SRS) cho Hệ thống Quản lý Khách sạn. Hệ thống gồm 3 phân hệ chính: Booking (Đặt phòng), Housekeeping (Buồng phòng), và Billing (Thanh toán). Có 3 Actor: Customer, Receptionist, Manager. Hãy liệt kê danh sách các chức năng chính (Features list) cho từng phân hệ.
+2. Prompt 2: Dựa vào danh sách trên, hãy viết chi tiết 3 User Stories cốt lõi cho phân hệ Booking theo chuẩn format: As a [Actor], I want to [Action], so that [Benefit].
+3. Prompt 3: User story của bạn đang thiếu điều kiện. Hãy bổ sung thêm Acceptance Criteria (Tiêu chí nghiệm thu) cho tính năng "Hủy đặt phòng" của Customer (ví dụ: chỉ được hủy trước 24h và trạng thái phòng phải thay đổi).
+4. Prompt 4: Hãy viết mã code Mermaid để vẽ Use Case Diagram tổng thể cho hệ thống này. Đảm bảo thể hiện rõ mối quan hệ giữa 3 Actor (Customer, Receptionist, Manager) với các Use Case chính.
+5. Prompt 5: Chuyển sang thiết kế Dữ liệu. Hãy thiết kế các bảng (Tables) cho phân hệ Booking và Billing. Yêu cầu bắt buộc: Các khóa chính (ID) của tất cả các bảng phải sử dụng kiểu số nguyên tăng dần tuần tự (1, 2, 3...), tuyệt đối không dùng UUID.
+6. Prompt 6: Bạn đang thiếu bảng lưu trữ Lịch sử Thanh toán (PaymentHistory). Hãy bổ sung bảng này và thêm trường status (Pending, Confirmed, Cancelled) vào bảng Booking.
+7. Prompt 7: Hãy viết mã code Mermaid (loại erDiagram) để vẽ sơ đồ ERD cho các bảng đã chốt ở trên. Chú ý thể hiện đúng các quan hệ 1-N.
+8. Prompt 8: Thiết kế danh sách các RESTful API endpoints cho phân hệ Booking (Method, Endpoint, Body, Response).
+9. Prompt 9: Bây giờ hãy sinh source code cho backend. Cấu hình project sử dụng Java 21, Spring Boot và Gradle (Groovy). Viết file build.gradle trước.
+10. Prompt 10: Viết code cho Entity Booking và Room, đảm bảo @Id sử dụng GenerationType.IDENTITY để ID tự tăng kiểu 1, 2, 3. Sau đó viết BookingRepository và BookingController với 2 API: Tạo Booking (POST) và Lấy danh sách Booking (GET).
+11. Prompt 11: Giờ phát triển phân hệ Housekeeping. Thiết kế entities cho Room (phòng), RoomStatus, và HousekeepingTask. Mỗi Room có thể trong các trạng thái: AVAILABLE, OCCUPIED, CLEANING, MAINTENANCE. Viết repository và controller cho phân hệ này với các endpoint: GET all rooms, GET room by id, UPDATE room status.
+12. Prompt 12: Thêm các validations vào Booking entity: checkInDate không được là quá khứ, checkOutDate phải sau checkInDate ít nhất 1 ngày, hủy booking chỉ được phép nếu trạng thái là Pending/Confirmed và hủy trước 24h so với checkIn date.
+13. Prompt 13: Thiết kế phân hệ Billing - các entities cần: Invoice (hóa đơn), PaymentMethod, Payment (thanh toán thực tế), và RefundHistory. Hóa đơn có thể có trạng thái: DRAFT, ISSUED, PAID, CANCELLED. Viết Business logic để tính tiền: room price * số đêm + phí dịch vụ.
+14. Prompt 14: Viết RESTful API endpoints cho phân hệ Billing: POST /api/v1/invoices (tạo hóa đơn), GET /api/v1/invoices/{id}, POST /api/v1/payments (thực hiện thanh toán), GET /api/v1/payments/booking/{bookingId}.
+15. Prompt 15: Tôi cần thêm Service layer vào project. Viết BookingService với các method: createBooking(), cancelBooking(), getBookingById(). Tương tự viết RoomService và BillingService.
+16. Prompt 16: Thêm error handling: tạo custom exception classes (BookingNotFoundException, InvalidBookingException, PaymentFailedException), tạo GlobalExceptionHandler để catch các exceptions và return HTTP status phù hợp.
+17. Prompt 17: Viết DTOs (Data Transfer Objects) cho các entities: BookingDTO, RoomDTO, InvoiceDTO, PaymentDTO - để decouple data transfer từ database entities.
+18. Prompt 18: Viết unit tests cho BookingService: test createBooking(), test cancelBooking(), test getBookingById(). Mock dependencies dùng Mockito.
+19. Prompt 19: Viết integration tests cho BookingController sử dụng MockMvc: test POST /api/v1/bookings, test GET /api/v1/bookings, test validation errors trả về HTTP 400.
+20. Prompt 20: Thêm database initialization - tạo file data.sql với sample data (5 rooms, 3 customers, 2 bookings) để test dễ hơn. Cấu hình application.properties để enable SQL initialization.
+21. Prompt 21: Tôi cần thêm tính năng kiểm tra room availability: viết method findAvailableRooms(checkInDate, checkOutDate) trong RoomRepository dùng native SQL query hoặc @Query annotation để check phòng nào không có booking chồng chéo.
+22. Prompt 22: Tính năng refund: viết logic trong BillingService - refund chỉ được phép nếu booking bị hủy trước 48h so với check-in date, refund được 100%, nếu hủy trong 24h-48h thì refund 50%.
+23. Prompt 23: Thêm audit fields vào entities: createdAt, updatedAt, createdBy, updatedBy - để tracking ai tạo/sửa từng record khi nào.
+24. Prompt 24: Tôi muốn thêm validation message rõ ràng tiếng Việt. Tạo messages.properties và thêm @Validated annotations để spring validation hiển thị lỗi tiếng Việt.
